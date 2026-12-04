@@ -625,7 +625,7 @@ article button:hover{
 
 
 
-
+/*lignes cv*/
 .cv{
     width: 100%;
     height: auto;
@@ -649,4 +649,25 @@ article button:hover{
     padding: 20px;
     margin-top: 30px;
     font-size: 25px;
+}
+
+/*page about containers chiffrés*/
+.containers-chiffres{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+}
+.categories-chiffres {
+    background-color: white;
+    width: 400px;
+    height: 250px;
+    margin: 20px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.categories-chiffres h2{
+    font-size: 35px;
 }

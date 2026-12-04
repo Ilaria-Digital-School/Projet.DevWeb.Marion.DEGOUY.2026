@@ -21,11 +21,11 @@
                         <th scope="row">{{prestation._id}}</th>
                         <td>{{prestation.name}}</td>
                         <td>{{prestation.description}}</td>
-                        <td>{{prestation.price}}£</td>
+                        <td>{{ prestation.price }}£</td>
                         <td>
-                            <button type="button" class="btn btn-primary" (click)="display(1)">voir details</button>
-                           <button type="button" class="btn btn-secondary" (click)="goToEdit(prestation._id)">Modifier</button>
-                            <button type="button" class="btn btn-danger" (click)="deleteproduct(prestation._id)">Supprimer</button> 
+                            <button type="button" class="btn btn-primary" (click)="display(prestation.id)">voir details</button>
+                           <button type="button" class="btn btn-secondary" (click)="goToEdit(prestation.id)">Modifier</button>
+                            <button type="button" class="btn btn-danger" (click)="deleteproduct(prestation.id)">Supprimer</button> 
                         </td>
                     </tr>
 

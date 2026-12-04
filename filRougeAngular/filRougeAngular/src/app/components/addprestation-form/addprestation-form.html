@@ -1,16 +1,29 @@
 <section>
 
     <!-- formulaire d'ajout des prestations -->
-    <form id="formPrestation" id="formProduct" class="form" #prestationForm="ngForm" (ngSubmit)="addPrestation(prestationForm)">
+    <form id="formPrestation" id="formProduct" class="form" #prestationForm="ngForm" (ngSubmit)="addOrEditPrestation(prestationForm)">
         <legend>
-            <h2>Ajouter des prestations</h2>
+            <h2>{{prestationID ? 'Modifier prestation' : 'Ajouter des prestations'}}</h2>
         </legend>
 
         <fieldset>
 
             <div>
                 <label for="nom">Nom: </label>
-                <input type="text" id="nom" [(ngModel)]="prestation.name" name="name" required>
+                <input type="text" id="nom" [(ngModel)]="prestation.name" name="name" #prestationName="ngModel"
+                    placeholder="Le nom de votre prestation" required minlength="4">
+                <!-- Msg d'Erreur -->
+                @if (prestationName.invalid && (prestationName.touched || prestationName.dirty)) {
+                @if (prestationName.errors?.['required']) {
+                <div class="text-danger">
+                    Ce champ est obligatoire
+                </div>
+                } @else if (prestationName.errors?.['minlength']) {
+                <div class="text-danger">
+                    Il faut entrer au moins 4 caractères
+                </div>
+                }
+                }
             </div>
             <div>
                 <label for="description">Description: </label>
@@ -26,7 +39,7 @@
             </div>
         </fieldset>
 
-        <button type="submit" class="btn-signUp">Envoyer</button>
+        <button type="submit" class="btn-signUp">{{prestationID ? 'Modifier' : 'Ajouter'}}</button>
 
     </form>
 </section>

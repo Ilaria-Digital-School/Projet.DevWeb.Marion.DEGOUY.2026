@@ -13,18 +13,14 @@ export class PrestationsTable {
 
 
 //declarer un tableau ds ts
-prestationsTab:any[]=[
-{
-  _id:1, name:"Mariage", description: "forfait sur mesure", price: 500
-},{
-  _id:2, name:"Anniversaire", description: "forfait à la journée", price: 150
-},{
-  _id:3, name:"Professionnelle", description: "groupe et portrait", price: 300
-},{
-  _id:4, name:"Scolaire", description: "photo de classe", price: 8
+prestationsTab:any[]=[];
+
+ngOnInit(){
+  this.prestationsTab = JSON.parse(localStorage.getItem('prestationsList') || '[]');
+  console.log(this.prestationsTab);
+  
 }
 
-];
 
  display(id:any){
   this.router.navigate(["/prestationInfo"]);
