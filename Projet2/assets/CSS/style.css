@@ -671,3 +671,71 @@ article button:hover{
 .categories-chiffres h2{
     font-size: 35px;
 }
+
+/*prestation-card*/
+.prestation-card img {
+    width: 60%;
+    height: auto;
+}
+.prestation-card {
+    position: relative;
+    background-color: rgb(246, 245, 245);
+    width: 100%;
+    height: auto;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+@media(max-width: 600px){
+    .prestation-card{
+        width: auto;
+        height: auto;
+    }
+}
+
+.article-button {
+    background-color: black;
+    color: white;
+    padding: 5px 10px 5px 10px;
+    border-radius: 5px;
+    font-size: xx-large;
+    width: 60%;
+    height: auto;
+    cursor: pointer;
+    display: block;
+    margin:  0 auto;
+    border: none;
+}
+
+article h3 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+article p {
+    margin: 10px 0;
+}
+
+/*last of type pour selectionner le dernier element concerne*/
+article p:last-of-type {
+    font-weight: bold;
+    color:  rgb(98, 23, 23);
+}
+
+.article-button:hover {
+    background-color: chartreuse;
+    color: black;
+    font-size: x-large;
+    border-radius: 5px;
+}
+.article-button:active {
+    background-color: yellow;
+    font-size: 10px;
+}
+@media(max-width: 600px){
+    .article-button{
+        width: auto;
+        height: auto;
+        font-size: medium;
+    }
+}
