@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-prestation-info',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './prestation-info.html',
   styleUrl: './prestation-info.css',
 })

@@ -42,12 +42,13 @@ export class AddprestationForm {
        //ajouter le nouveau produit
     this.prestation.id = Date.now();
     //this.prestations= JSON.parse(localStorage.getItem("prestationsList") || "[]");
-    this.prestations.push(this.prestation);
+    this.prestations.push({...this.prestation});
+    localStorage.setItem("prestationsList", JSON.stringify(this.prestations));
     alert("Prestation ajoutée!");
     prestationForm.resetForm();
     }
 
-    localStorage.setItem("productsList", JSON.stringify(this.prestations));
+    
     
   }
 }

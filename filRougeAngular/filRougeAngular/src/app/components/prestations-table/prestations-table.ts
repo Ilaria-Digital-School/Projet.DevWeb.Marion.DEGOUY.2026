@@ -11,7 +11,6 @@ export class PrestationsTable {
   //constructor(private router: Router){}
   private router = inject(Router); //pour nouvelles version d'angular
 
-
 //declarer un tableau ds ts
 prestationsTab:any[]=[];
 
@@ -23,17 +22,15 @@ ngOnInit(){
 
 
  display(id:any){
-  this.router.navigate(["/prestationInfo"]);
+  this.router.navigate(["/prestationInfo", id]);
 
 }
 
 goToEdit(id:any){
-  this.router.navigate(["/editPrestations"]);
+  this.router.navigate(["/editPrestations", id]);
 }
 deleteproduct(id:any){
-  console.log("prestation supprimée!");
+  console.log("prestation supprimée: ", id);
   
 }
-
-
 }
