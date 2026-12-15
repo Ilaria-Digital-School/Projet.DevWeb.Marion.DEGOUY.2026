@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { PrestationService } from '../../services/prestation-service';
 
 @Component({
   selector: 'app-prestations-table',
@@ -10,14 +11,29 @@ import { Router } from '@angular/router';
 export class PrestationsTable {
   //constructor(private router: Router){}
   private router = inject(Router); //pour nouvelles version d'angular
+  private prestationService = inject(PrestationService);
 
 //declarer un tableau ds ts
 prestationsTab:any[]=[];
 
 ngOnInit(){
-  this.prestationsTab = JSON.parse(localStorage.getItem('prestationsList') || '[]');
-  console.log(this.prestationsTab);
+  this.loadPrestations();
   
+}
+
+loadPrestations(){
+  this.prestationService.getAllPrestations().subscribe({
+    next: (res:any) =>{
+      console.log(res);
+      
+      this.prestationsTab = res;
+    },
+    error: (err) => {
+      console.log(err);
+      alert("Erreur de recuperation de la liste des prestations");
+      
+    }
+  })
 }
 
 
@@ -29,8 +45,19 @@ ngOnInit(){
 goToEdit(id:any){
   this.router.navigate(["/editPrestations", id]);
 }
-deleteproduct(id:any){
-  console.log("prestation supprimée: ", id);
-  
+
+  deleteprestation(id: string) {
+    this.prestationService.deletePrestation(id).subscribe({
+      next: (res: any) => {
+        //pour mettre a jours le tableau après suppression: loadProducts()
+        this.loadPrestations();
+        alert("Prestation supprimée avec succès!")
+      },
+      error: (err) => {
+        console.log(err);
+        alert("Erreur lors de la suppression de la prestation!")
+    }
+  })
 }
+
 }

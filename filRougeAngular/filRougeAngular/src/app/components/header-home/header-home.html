@@ -21,6 +21,27 @@
                         <li class="nav-item"><a routerLink="/about">À Propos</a></li>
                         <li class="nav-item"><a routerLink="/contact">Contactez nous!</a></li>
                         <li class="nav-item"><a routerLink="/portfolio">Portfolio</a></li>
+
+                        <!-- si user non connecté  inscription et connexion s'affiche-->
+                    @if (!authService.connectedUser()) {
+                        <li class="nav-item">
+                        <a routerLink="/inscription-form">Inscription</a>
+                    </li>
+                    <li class="nav-item">
+                        <a routerLink="/connexion-form">Connexion</a>
+                    </li>
+                    }
+
+                    <!-- pour recuperer le nom de l'user  si connecté -->
+                    @if (authService.connectedUser()) {
+                        <li class="user-menu">
+                        <span>Bonjour {{authService.connectedUser().userFirstName}}</span> 
+                        <!-- getconnecteduser retour un objet de l'utilisateur donc c'est comme user.name -->
+                        <button (click)="logout()">Déconnexion</button>
+                    </li>
+                    }
+                    
+                    @if (authService.connectedUser()?.role === "admin") {
                         <li class="nav-item dropdown">
                             <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                                 aria-expanded="false">
@@ -31,6 +52,7 @@
                                 <li><a class="dropdown-item" routerLink="/admin">Admin</a></li>
                             </ul>
                         </li>
+                    }
                     </ul>
                     <div id="search">
                         <i class="fa-solid fa-magnifying-glass"></i>

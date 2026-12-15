@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "userName": "randy",
+      "userFirstName": "neige",
+      "email": "ydnar@wanadoo.fr",
+      "pwd": "123456",
+      "id": "OdO9d7QjnzE",
+      "role": "client"
+    },
+    {
+      "userName": "degouy",
+      "userFirstName": "marion",
+      "email": "marion@gmail.com",
+      "pwd": "12345678",
+      "id": "GUgFh1WecuY",
+      "role": "admin"
+    }
+  ],
+  "prestations": [
+    {
+      
+    }
+  ],
+  "biographys": [
+    {
+      
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

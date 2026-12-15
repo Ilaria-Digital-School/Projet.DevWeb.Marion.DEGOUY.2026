@@ -1,0 +1,23 @@
+
+#connected-form{
+    background-color: yellow;
+    display: block;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 20px;
+}
+#connected-form legend{
+    text-align: center;
+    font-weight: bold;
+}
+#connected-form button{
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    justify-content: center;
+}
+div{
+    margin: 10px;
+}

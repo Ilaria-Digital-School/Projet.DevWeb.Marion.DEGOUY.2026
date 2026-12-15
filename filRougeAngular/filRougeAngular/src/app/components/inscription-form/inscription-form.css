@@ -1,0 +1,28 @@
+.btn-disabled{
+    background-color: rgb(250, 229, 229);
+    color: gray;
+    cursor: not-allowed;
+}
+#formInscription{
+    background-color: yellow;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 20px;
+}
+#formInscription legend{
+    text-align: center;
+    font-weight: bold;
+}
+#formInscription button{
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    justify-content: center;
+}
+div{
+    margin: 10px;
+}

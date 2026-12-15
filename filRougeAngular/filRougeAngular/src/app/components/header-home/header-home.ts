@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-header-home',
@@ -8,5 +9,13 @@ import { RouterLink } from '@angular/router';
   styleUrl: './header-home.css',
 })
 export class HeaderHome {
+  private router = inject(Router);
+  authService = inject(AuthService);
 
+  
+
+  logout(){
+    this.authService.logoutAuth();
+    this.router.navigate(['/connexion-form']);
+  }
 }

@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { PrestationService } from '../../services/prestation-service';
 
 @Component({
   selector: 'app-prestation-info',
@@ -11,6 +12,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 export class PrestationInfo {
 
   private activatedRoute = inject(ActivatedRoute);
+  private prestationService = inject(PrestationService);
+
   prestationID:any;
   prestations:any[]=[];
   prestation:any={};
@@ -20,12 +23,19 @@ export class PrestationInfo {
     this.prestationID = this.activatedRoute.snapshot.paramMap.get('id');
     console.log("prestationId : ",this.prestationID);
 
-    //recuperation de la liste des prestations
-    this.prestations = JSON.parse(localStorage.getItem('prestationsList') || '[]');
-    console.log(this.prestations);
-    
-    this.prestation = this.prestations.find((p:any)=> p.id == this.prestationID);
-    console.log(this.prestation); 
+
+    this.prestationService.getPrestationById(this.prestationID).subscribe({
+       next: (res:any) => {
+          this.prestation = res;
+        },
+        error: (err) =>{
+          console.log(err);
+          alert("Erreur recuperation prestation!");
+          
+        }
+    })
+
+
   }
 }
 
