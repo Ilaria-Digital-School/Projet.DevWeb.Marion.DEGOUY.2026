@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, } from '@angular/core';
 import { Prestation } from '../interfaces/prestation';
 
 @Injectable({

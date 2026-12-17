@@ -3,5 +3,5 @@ export interface User {
     userName : string;
     userFirstName:string;
     email :string;
-    pwd : string;
+    pwd : string
 }

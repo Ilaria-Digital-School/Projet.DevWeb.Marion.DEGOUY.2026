@@ -38,13 +38,15 @@ loadPrestations(){
 
 
  display(id:any){
-  this.router.navigate(["/prestationInfo", id]);
+  this.router.navigate(["/prestationInfo", id])
 
 }
 
 goToEdit(id:any){
-  this.router.navigate(["/editPrestations", id]);
+  this.router.navigate(["/editPrestations", id])
 }
+
+
 
   deleteprestation(id: string) {
     this.prestationService.deletePrestation(id).subscribe({

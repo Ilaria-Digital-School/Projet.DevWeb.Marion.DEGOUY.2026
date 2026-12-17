@@ -25,6 +25,7 @@
                 }
                 }
             </div>
+            
             <div>
                 <label for="description">Description: </label>
                 <textarea rows="2" id="description"  [(ngModel)]="prestation.description" name="description" placeholder="Votre description ici"></textarea>
@@ -37,6 +38,7 @@
                 <label for="imgURL">imgURL:</label>
                 <input type="text" id="imgURL" [(ngModel)]="prestation.imgURL" name="imgURL" placeholder="l'image de votre prestation ici" required>
             </div>
+            
         </fieldset>
 
         <button type="submit" class="btn-signUp">{{prestationID ? 'Modifier' : 'Ajouter'}}</button>

@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { CurrencyPipe, TitleCasePipe } from '@angular/common';
-import { EventEmitter, inject, Input, Output } from '@angular/core';
+import { inject } from '@angular/core';
+// import { EventEmitter, inject, Input, Output } from '@angular/core';
+import { PrestationService } from '../../services/prestation-service';
+
 
 @Component({
   selector: 'app-prestation-card',
@@ -11,23 +14,61 @@ import { EventEmitter, inject, Input, Output } from '@angular/core';
 })
 export class PrestationCard {
   private router = inject(Router);
-  //recuperer les parametres
-  @Input() obj:any;
+  private prestationService = inject(PrestationService);
 
-  //envoyer un evenement
-  @Output() deleteProd = new EventEmitter;
+  prestationsTab:any[]=[];
 
-  delete(id:any){
-    this.deleteProd.emit(id);
+ngOnInit(){
+  this.loadPrestations();
+  
+}
 
-  }
+loadPrestations(){
+  this.prestationService.getAllPrestations().subscribe({
+    next: (res:any) =>{
+      console.log(res);
+      
+      this.prestationsTab = res;
+    },
+    error: (err) => {
+      console.log(err);
+      alert("Erreur de recuperation de la liste des prestations");
+      
+    }
+  })
+}
 
-  display(id:any){
-    this.router.navigate(["/prestationInfo", id])
-  }
+
+ display(id:any){
+  this.router.navigate(["/prestationInfo", id])
+
+}
+
+goToEdit(id:any){
+  this.router.navigate(["/editPrestations", id])
+}
 
 
 }
+
+//Avec @input et @output
+ //recuperer les parametres
+  //@Input() obj:any;
+
+  //envoyer un evenement
+  //@Output() deleteProd = new EventEmitter;
+
+//   delete(id:any){
+//     this.deleteProd.emit(id);
+
+//   }
+
+//   display(id:any){
+//     this.router.navigate(["/prestationInfo", id])
+//   }
+
+
+// }
 
 
 

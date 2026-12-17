@@ -20,6 +20,6 @@ export class AuthService {
   //deconnexion
   logoutAuth(){
     localStorage.removeItem('connectedUser');
-    this.connectedUser.set('null');
+    this.connectedUser.set(null);
   }
 }

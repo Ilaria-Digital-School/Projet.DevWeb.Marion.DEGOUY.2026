@@ -1,9 +1,10 @@
 <!-- prestation -->
+ @for(prestation of prestationsTab; track prestation.id; let i=$index){
 <article class="prestation-card">
-    <i class="fa-solid fa-trash" (click)="delete(obj.id)"></i>
-    <h3 class="titreh3">{{obj.name | titlecase}}</h3>
-    <img [src]="obj.imgURL" [alt]="obj.name">
-    <p>{{obj.description}}</p>
-    <p>Prix: {{obj.price | currency: 'EUR'}}</p>
-    <button type="button" (click)="display(obj.id)">voir details</button>
+    <h3 class="titreh3">{{prestation.name | titlecase}}</h3>
+    <img [src]="prestation.imgURL" [alt]="prestation.name">
+    <p>{{prestation.description}}</p>
+    <p>Prix: {{prestation.price | currency: 'EUR'}}</p>
+    <button type="button" (click)="display(prestation.id)">voir details</button>
 </article>
+ }

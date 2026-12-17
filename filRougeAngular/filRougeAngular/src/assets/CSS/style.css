@@ -71,8 +71,8 @@ body {
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 150px;
-    padding: 20px;
+    gap: 25px;
+    padding: 10px;
 }
 #search ::placeholder{
     text-align: center;
@@ -96,11 +96,13 @@ input[type="Rechercher"]{
     max-width: 100%;
     margin: 0 auto;
     text-align: center;
-    font-size: x-large;
+    font-size: larger;
     color: white;
     
 }
-
+.container_index ul{
+    gap: 15px;
+}
 .banner-index{
     width: 100%;
     height: auto;

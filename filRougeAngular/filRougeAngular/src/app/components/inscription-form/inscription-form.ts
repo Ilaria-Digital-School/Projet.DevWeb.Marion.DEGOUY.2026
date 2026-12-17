@@ -50,13 +50,17 @@ export class InscriptionForm {
     console.log(this.inscriptionForm.value);
     
     const formValue = this.inscriptionForm.value;
+    let informations = [];
+    if(formValue.newsletter) informations.push('newsletter');
+    if(formValue.cgv) informations.push('cgv');
 
     //creer objet final
     const userFinal={
       userName: formValue.userName,
       userFirstName: formValue.userFirstName,
       email: formValue.email,
-      pwd: formValue.pwd
+      pwd: formValue.pwd,
+      informations,
     }
     console.log(userFinal);
     

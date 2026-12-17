@@ -3,10 +3,11 @@
     {
       "userName": "randy",
       "userFirstName": "neige",
-      "email": "ydnar@wanadoo.fr",
+      "email": "ydnar@gmail.fr",
       "pwd": "123456",
       "id": "OdO9d7QjnzE",
-      "role": "client"
+      "role": "client",
+      "informations": "newsletter"
     },
     {
       "userName": "degouy",
@@ -15,17 +16,48 @@
       "pwd": "12345678",
       "id": "GUgFh1WecuY",
       "role": "admin"
+    },
+    {
+      "userName": "pechard",
+      "userFirstName": "hugo",
+      "email": "hugo@gmail.com",
+      "pwd": "280212",
+      "informations": [
+        "newsletter"
+      ],
+      "id": "Xei0Nko",
+      "role": "client"
+    },
+    {
+      "userName": "pechard",
+      "userFirstName": "melina",
+      "email": "melina@gmail.com",
+      "pwd": "310113",
+      "informations": [
+        "newsletter",
+        "cgv"
+      ],
+      "id": "i1cHtxY"
     }
   ],
   "prestations": [
     {
-      
+      "name": "Mariage",
+      "description": "forfait essai",
+      "price": 538,
+      "imgURL": "../assets/images/mariage.webp",
+      "id": 1
+    },
+    {
+      "name": "Anniversaire",
+      "description": "aprés midi",
+      "price": 421,
+      "imgURL": "../assets/images/gateau.webp",
+      "id": 2
     }
   ],
   "biographys": [
-    {
-      
-    }
+    {}
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }

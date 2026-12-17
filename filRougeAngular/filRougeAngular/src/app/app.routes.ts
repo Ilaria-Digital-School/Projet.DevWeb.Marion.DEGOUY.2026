@@ -20,7 +20,7 @@ export const routes: Routes = [
     {path: "portfolio", component: Portfolio},
     {path: "admin", component: Admin, canActivate:[authGuardGuard]},
     {path: "addprestation-form", component: AddprestationForm, canActivate:[authGuardGuard]},
-    {path: "editProducts", component: AddprestationForm, canActivate:[authGuardGuard]},
+    // {path: "editProducts", component: AddprestationForm, canActivate:[authGuardGuard]},
     {path: "editUsers", component:Contact},
     {path: "prestationInfo/:id", component: PrestationInfo},
     {path: "editPrestations/:id", component: AddprestationForm, canActivate:[authGuardGuard]},
